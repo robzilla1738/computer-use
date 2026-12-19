@@ -1,0 +1,41 @@
+name: Prepare Computer Use release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version such as 1.2.3 or 1.2.3-beta.1
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: computer-use-candidate-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  package:
+    # Only the maintainer prepares a release, and only from main (.github/settings/README.md).
+    if: github.actor == 'robzilla1738' && github.triggering_actor == 'robzilla1738' && github.ref == 'refs/heads/main'
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install the source scanner
+        run: |
+          GOBIN="$RUNNER_TEMP/tools" go install github.com/zricethezav/gitleaks/v8@v8.30.1
+          echo "$RUNNER_TEMP/tools" >> "$GITHUB_PATH"
+      - name: Test and reproduce the versioned binary from the source archive
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          test "$(uname -m)" = arm64
+          python3 -B scripts/release.py -- "$VERSION" "$RUNNER_TEMP/candidate"
+      - name: Retain the unsigned release for review
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: computer-use-candidate-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/candidate/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
