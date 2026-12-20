@@ -1,4 +1,11 @@
-# Aux Computer Use
+<h1 align="center">Aux Computer Use</h1>
+
+<p align="center">
+  <a href="https://github.com/robzilla1738/computer-use/actions/workflows/check.yml"><img src="https://github.com/robzilla1738/computer-use/actions/workflows/check.yml/badge.svg?branch=main" alt="Checks"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="Apache 2.0 license"></a>
+  <img src="https://img.shields.io/badge/macOS-15%2B-black?logo=apple" alt="macOS 15 or later">
+  <img src="https://img.shields.io/badge/Swift%20%C2%B7%20C-API-orange?logo=swift&logoColor=white" alt="Swift and C interfaces">
+</p>
 
 Inspect a Mac window and interact with its controls from your own app. Each session targets one window in one process. Your app chooses which actions to allow and when to close the session.
 

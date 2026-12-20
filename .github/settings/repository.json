@@ -1,4 +1,9 @@
 {
+  "description": "Inspect and operate Mac windows from your own app, in Swift or C",
+  "homepage": "https://withaux.com",
+  "has_issues": true,
+  "has_projects": false,
+  "has_wiki": false,
   "allow_squash_merge": true,
   "allow_merge_commit": false,
   "allow_rebase_merge": true,
