@@ -46,7 +46,8 @@
           {
             "context": "macos",
             "integration_id": 15368
-          }
+          },
+          {"context": "review", "integration_id": 15368}
         ]
       }
     }

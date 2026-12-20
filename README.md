@@ -34,6 +34,18 @@ swift run --package-path Examples/Inspector Inspector
 
 ## Add the Swift package
 
+To use the SDK directly from GitHub, pin a reviewed commit. For example, the following dependency includes the C session handle fix.
+
+```swift
+// Package dependencies
+.package(url: "https://github.com/robzilla1738/computer-use.git",
+         revision: "19fb8b5ac6ad4cb46e49c1565fdc2fea116fe194")
+// Target dependencies
+.product(name: "AuxComputerUseKit", package: "computer-use")
+```
+
+### Local development
+
 Add this checkout as a local package in Xcode, or put it in a folder named `computer-use` beside your Swift package. Add the following entries to the corresponding arrays in your `Package.swift`.
 
 ```swift

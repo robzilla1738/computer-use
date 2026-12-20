@@ -44,7 +44,7 @@ class Settings(unittest.TestCase):
         self.assertEqual(review['required_approving_review_count'], 1)
         self.assertTrue(review['require_code_owner_review'] and review['dismiss_stale_reviews_on_push'])
         checks = rules['required_status_checks']['required_status_checks']
-        self.assertEqual([check['context'] for check in checks], check_names('check.yml'))
+        self.assertEqual([check['context'] for check in checks], check_names('check.yml') + check_names('source.yml'))
         self.assertTrue(all(check['integration_id'] == ACTIONS_APP for check in checks))
 
     def test_only_the_admin_changes_release_tags(self):
