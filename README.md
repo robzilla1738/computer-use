@@ -39,7 +39,7 @@ To use the SDK directly from GitHub, pin a reviewed commit. For example, the fol
 ```swift
 // Package dependencies
 .package(url: "https://github.com/robzilla1738/computer-use.git",
-         revision: "19fb8b5ac6ad4cb46e49c1565fdc2fea116fe194")
+         revision: "376a8b7a5edcb7660492420963462f80775fc9fb")
 // Target dependencies
 .product(name: "AuxComputerUseKit", package: "computer-use")
 ```
